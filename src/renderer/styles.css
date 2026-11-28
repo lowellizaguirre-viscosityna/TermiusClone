@@ -208,7 +208,7 @@ body.is-resizing { cursor: col-resize; user-select: none; }
 }
 .tab-close:hover { background: #333b4a; color: #fff; }
 
-.terminals { flex: 1; position: relative; min-height: 0; background: var(--bg); }
+.terminals { flex: 1; position: relative; min-height: 0; background: var(--bg); margin-bottom: 48px; }
 .term-host { position: absolute; inset: 0; padding: 6px 2px 2px 8px; }
 .term-host.is-hidden { display: none; }
 

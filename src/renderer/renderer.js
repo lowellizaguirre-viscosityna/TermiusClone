@@ -612,9 +612,14 @@ function runSnippet(snippet) {
     setStatus('No live session — connect to a host first.', 'error');
     return;
   }
-  // A trailing newline runs it; multi-line snippets are sent line by line so
-  // the remote shell sees them as separate commands.
-  const payload = snippet.command.replace(/\r\n/g, '\n').replace(/\n+$/, '') + '\n';
+  // Each line ends with a carriage return — the exact byte the Enter key emits
+  // through xterm.js — so the remote shell runs it as a separate command. A bare
+  // \n is tolerated by Unix shells but ignored by Windows (cmd/PowerShell over
+  // ConPTY), which would otherwise merge every line into one.
+  const payload = snippet.command
+    .replace(/\r\n/g, '\n')
+    .replace(/\n+$/, '')
+    .replace(/\n/g, '\r') + '\r';
   window.api.session.input(tab.sessionId, payload);
   tab.term.focus();
   setStatus(`Ran "${snippet.name}" in ${tab.hostLabel}`, 'ok');
